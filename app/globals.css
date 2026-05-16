@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+:root {
+  --font-kaisei-decol: "Kaisei Decol", sans-serif;
+}
+
+@layer components {
+  .font-kaisei-decol {
+    font-family: var(--font-kaisei-decol);
+  }
+}

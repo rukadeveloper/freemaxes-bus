@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Kaisei_Decol } from "next/font/google";
 import "./globals.css";
 import { QueryContainer } from "@/shared/providers/QueryContainer";
+import CommonHeader from "@/shared/ui/CommonHeader";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -11,6 +12,13 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const kaiseiDecol = Kaisei_Decol({
+  variable: "--font-kaisei-decol",
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -25,11 +33,14 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      lang="ko"
+      className={`${geistSans.variable} ${geistMono.variable} ${kaiseiDecol.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <QueryContainer>{children}</QueryContainer>
+        <QueryContainer>
+          <CommonHeader />
+          {children}
+        </QueryContainer>
       </body>
     </html>
   );
